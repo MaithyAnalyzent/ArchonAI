@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Kill rounded default on inputs/buttons */
+input, button, select, textarea {
+  border-radius: 0;
+}
+
+/* Crisp focus */
+*:focus-visible {
+  outline: 2px solid #002FA7;
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Grid-border utility for the "control room" surface */
+.grid-border { background-image: linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px); background-size: 40px 40px; }
+
+/* Tetris grid helper */
+.asym-section > * + * { border-top: 1px solid #E2E8F0; }
+
+/* Prose overrides */
+.prose-compact p { margin: 0.4rem 0; }
+.prose-compact ul { margin: 0.4rem 0; padding-left: 1.2rem; list-style: disc; }
+.prose-compact ol { margin: 0.4rem 0; padding-left: 1.2rem; list-style: decimal; }
+.prose-compact code { background: #F1F5F9; padding: 1px 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+.prose-compact pre { background: #0F172A; color: #E2E8F0; padding: 12px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; margin: 0.5rem 0; }
+.prose-compact pre code { background: transparent; color: inherit; padding: 0; }
+.prose-compact h1, .prose-compact h2, .prose-compact h3, .prose-compact h4 { font-family: 'Cabinet Grotesk', 'Space Grotesk', serif; font-weight: 700; margin: 0.6rem 0 0.3rem; letter-spacing: -0.02em; }
+.prose-compact h1 { font-size: 1.4rem; }
+.prose-compact h2 { font-size: 1.2rem; }
+.prose-compact h3 { font-size: 1.05rem; }
+.prose-compact strong { font-weight: 600; }
+.prose-compact a { color: #002FA7; text-decoration: underline; }
+.prose-compact table { border-collapse: collapse; margin: 0.6rem 0; }
+.prose-compact th, .prose-compact td { border: 1px solid #E2E8F0; padding: 6px 10px; text-align: left; font-size: 0.9em; }
+.prose-compact th { background: #F1F5F9; font-weight: 600; }
+.prose-compact img { max-width: 100%; height: auto; border: 1px solid #E2E8F0; margin: 0.75rem 0; }
+.prose-compact blockquote { border-left: 2px solid #002FA7; padding-left: 0.75rem; color: #475569; margin: 0.75rem 0; }
+
+/* Label micro-style */
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #64748B; }
+
+/* Grid cell elevated */
+.grid-cell { border: 1px solid #E2E8F0; background: #FFFFFF; }
+
+/* Animations */
+.fade-in { animation: fade 220ms ease-out; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse-dot::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #10B981;
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.btn-primary {
+  background: #002FA7;
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: background-color 120ms ease-out;
+  border: 1px solid #002FA7;
+}
+.btn-primary:hover { background: #003BD1; }
+.btn-primary:disabled { background: #94A3B8; border-color: #94A3B8; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: #0F172A;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid #E2E8F0;
+  transition: background-color 120ms ease-out;
+}
+.btn-ghost:hover { background: #F1F5F9; }
+
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0F172A;
+  transition: border-color 120ms;
+}
+.input-field:focus { border-color: #002FA7; outline: none; }
+.input-field::placeholder { color: #94A3B8; }

@@ -1,0 +1,124 @@
+{
+  "pricing": {
+    "llm_api_costs": {
+      "gpt-4-turbo": {
+        "provider": "OpenAI",
+        "input_tokens_per_1m": 10,
+        "output_tokens_per_1m": 30,
+        "cost_currency": "USD",
+        "notes": "Prices as of 2026-04-26"
+      },
+      "claude-3-opus": {
+        "provider": "Anthropic",
+        "input_tokens_per_1m": 15,
+        "output_tokens_per_1m": 75,
+        "cost_currency": "USD",
+        "notes": "Highest reasoning capability"
+      },
+      "gpt-4-turbo": {
+        "provider": "Together AI",
+        "input_tokens_per_1m": 8,
+        "output_tokens_per_1m": 24,
+        "cost_currency": "USD",
+        "notes": "Cheaper via Together AI"
+      },
+      "qwen3-5": {
+        "provider": "Alibaba Cloud",
+        "input_tokens_per_1m": 3,
+        "output_tokens_per_1m": 9,
+        "cost_currency": "USD",
+        "notes": "Most cost-effective for reasoning"
+      },
+      "mistral-large": {
+        "provider": "Mistral AI",
+        "input_tokens_per_1m": 5,
+        "output_tokens_per_1m": 15,
+        "cost_currency": "USD",
+        "notes": "Good balance of cost and performance"
+      },
+      "deepseek-v3": {
+        "provider": "DeepSeek",
+        "input_tokens_per_1m": 2,
+        "output_tokens_per_1m": 6,
+        "cost_currency": "USD",
+        "notes": "Extremely cost-effective, new player"
+      }
+    },
+    "infrastructure_costs": {
+      "aws": {
+        "g4dn_12xlarge": {
+          "hourly": 3.06,
+          "monthly_730h": 2233,
+          "notes": "GPU: 4x NVIDIA T4, 48 vCPU"
+        },
+        "p4d_24xlarge": {
+          "hourly": 32.77,
+          "monthly_730h": 23922,
+          "notes": "GPU: 8x NVIDIA A100, 96 vCPU"
+        },
+        "rds_postgres": {
+          "db_t4g_medium": 71,
+          "db_t4g_large": 142,
+          "db_r6g_xlarge": 427,
+          "currency": "USD/month"
+        }
+      },
+      "gcp": {
+        "n1_standard_8": {
+          "hourly": 0.38,
+          "monthly_730h": 277,
+          "notes": "8 vCPU, 30GB RAM, on-demand"
+        },
+        "gpu_nvidia_t4": {
+          "hourly_per_gpu": 0.35,
+          "monthly_730h": 255,
+          "notes": "Per GPU cost, add to compute"
+        }
+      },
+      "railway": {
+        "hobby": "Free",
+        "pro": 20,
+        "currency": "USD/month"
+      },
+      "vercel": {
+        "hobby": "Free",
+        "pro": 20,
+        "pro_usage": "0.15 per 1000 function invocations",
+        "currency": "USD"
+      }
+    },
+    "monthly_cost_by_scenario": {
+      "startup": {
+        "llm_api": 2000,
+        "compute": 500,
+        "database": 150,
+        "vector_db": 200,
+        "deployment": 300,
+        "monitoring": 100,
+        "total": 3250
+      },
+      "scale_up": {
+        "llm_api": 15000,
+        "compute": 5000,
+        "database": 1000,
+        "vector_db": 1500,
+        "deployment": 2000,
+        "monitoring": 500,
+        "team": 25000,
+        "total": 50000
+      },
+      "enterprise": {
+        "llm_api": 50000,
+        "compute": 15000,
+        "database": 5000,
+        "vector_db": 3000,
+        "deployment": 10000,
+        "monitoring": 2000,
+        "security": 5000,
+        "team": 100000,
+        "support": 10000,
+        "total": 200000
+      }
+    }
+  }
+}

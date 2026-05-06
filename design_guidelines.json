@@ -1,0 +1,102 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authority, precision, objectivity, functional",
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "label": "text-xs font-semibold uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#002FA7",
+      "hover": "#003BD1",
+      "foreground": "#FFFFFF"
+    },
+    "background": {
+      "DEFAULT": "#F8FAFC",
+      "card": "#FFFFFF",
+      "header": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8"
+    },
+    "border": {
+      "DEFAULT": "#E2E8F0",
+      "focus": "#002FA7"
+    },
+    "status": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "info": "#3B82F6"
+    }
+  },
+  "spacing_and_layout": {
+    "padding_scale": "p-1, p-2, p-4, p-6, p-8, p-12, p-16, p-24, p-32",
+    "marketing_layout": {
+      "strategy": "Mode A: The Tetris Grid",
+      "container_classes": "grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 py-24 px-6 md:px-12 max-w-7xl mx-auto",
+      "alignment": "Aggressive asymmetry, strict structural alignment without centering by default"
+    },
+    "dashboard_layout": {
+      "strategy": "Mode B: The Control Room Grid",
+      "container_classes": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 p-4 md:p-6",
+      "sidebar_width": "w-64",
+      "widget_styles": "border border-slate-200 bg-white shadow-sm"
+    }
+  },
+  "surface_strategies": {
+    "cards": "Flat background, 1px solid border (slate-200). Use 'Grid Borders' look for dashboard where possible, exposing the skeleton. No rounded corners or max rounded-sm (2px).",
+    "headers": "Flat solid background with a sharp 1px bottom border. Do not use glassmorphism for this archetype; it should feel rigid and objective.",
+    "buttons": "Sharp edges (rounded-none). High contrast hover states. Never rely on inheritance for text color on hover."
+  },
+  "components_usage": {
+    "shadcn_overrides": "Override border-radius variables to '0rem' in tailwind config to enforce sharp edges across all shadcn components. Use purely for logical components (Dropdowns, Tabs, Dialogs) while stripping their generic styles.",
+    "charts": "Use Recharts (integrated via Shadcn). Strict monochromatic or 2-color data visualization to avoid 'Frankendashboard' look. Line charts for forecasts, Bar charts for multi-model comparisons.",
+    "forms": "Left-aligned labels, generous padding (p-3) in inputs, clear focus rings (ring-2 ring-primary offset-2)."
+  },
+  "animations": {
+    "global": "Minimalist. Avoid bouncy or springy animations. Use sharp, fast transitions.",
+    "hover": "transition-colors duration-150 ease-out",
+    "page_transitions": "None or extremely subtle fade. Prioritize perceived performance."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Technical, uniform stroke width, 16px to 20px sizes for dashboard."
+  },
+  "images_and_media": {
+    "strategy": "Due to generation constraints, rely heavily on typography, CSS grid layouts, ASCII art accents (if applicable to AI), and SVG patterns for visual interest instead of photography.",
+    "image_urls": []
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure minimum 4.5:1 ratio for standard text against background.",
+    "focus": "All interactive elements must have a visible focus state with higher contrast.",
+    "testing_ids": "All interactive elements (buttons, links, form inputs) MUST include data-testid attribute formatted as kebab-case role-based name (e.g., data-testid='login-submit-button')."
+  },
+  "instructions_to_main_agent": {
+    "setup": "1. Update tailwind.config.js to set font family and variables. Set global radius to 0 for sharp edges. 2. Install lucide-react, recharts. 3. Ensure global css maps standard styles.",
+    "pages": [
+      "Landing Page: Implement the Tetris grid layout. Big, striking typography. Hero section should feel like an objective 'truth' statement about AI infrastructure.",
+      "Auth Pages: Minimalist form, heavy emphasis on security/trust.",
+      "Dashboard Shell: Fixed left sidebar navigation, top bar for user profile/global filters.",
+      "AI Chat Advisor: Streaming-style interface, terminal-inspired inputs but modern.",
+      "Cost Advisor: Recharts for projection, tables for line items.",
+      "Architecture Recommendations: Stacked progress bars or score indicators.",
+      "Build Roadmap: Gantt-style timeline or phased checklist.",
+      "Knowledge Base: Dense data table or grid of model specifications."
+    ]
+  }
+}

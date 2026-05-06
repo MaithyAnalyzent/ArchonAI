@@ -1,0 +1,214 @@
+{
+  "stacks": [
+    {
+      "id": "startup_mvp",
+      "name": "Startup MVP Stack",
+      "description": "Fast-to-market, cost-efficient stack for early-stage AI products",
+      "best_for": "Startups, early-stage products, proof-of-concept",
+      "budget_monthly": 5000,
+      "timeline_weeks": 8,
+      "components": {
+        "frontend": {
+          "choice": "Next.js 14",
+          "rationale": "Fast development, great ecosystem, serverless-ready",
+          "cost_monthly": 50,
+          "effort_weeks": 3,
+          "pros": ["Type-safe", "Excellent DX", "Built-in API routes", "Easy deployment"],
+          "cons": ["Moderate learning curve", "Node.js dependency"]
+        },
+        "backend": {
+          "choice": "FastAPI",
+          "rationale": "Async-first, rapid development, production-ready",
+          "cost_monthly": 200,
+          "effort_weeks": 3,
+          "pros": ["Automatic API docs", "Type hints", "Fast performance", "Easy scaling"],
+          "cons": ["Python-specific", "Smaller ecosystem than Node"]
+        },
+        "database": {
+          "choice": "Supabase (PostgreSQL)",
+          "rationale": "Managed, auth included, RLS out-of-box",
+          "cost_monthly": 100,
+          "effort_weeks": 1,
+          "pros": ["Realtime", "Auth built-in", "Vector support", "Row-level security"],
+          "cons": ["PostgreSQL limits", "Proprietary extensions"]
+        },
+        "vector_db": {
+          "choice": "Pinecone (Starter)",
+          "rationale": "Serverless, no ops, easy to scale",
+          "cost_monthly": 200,
+          "effort_weeks": 1,
+          "pros": ["No setup", "Auto-scaling", "Good free tier", "Fast retrieval"],
+          "cons": ["Cost scales with usage", "Vendor lock-in"]
+        },
+        "llm": {
+          "choice": "OpenAI GPT-4 Turbo via API",
+          "rationale": "Best reasoning, pay-as-you-go, proven",
+          "cost_monthly": 2000,
+          "effort_weeks": 1,
+          "pros": ["State-of-the-art", "Easy API", "No infra", "Great docs"],
+          "cons": ["Most expensive", "Vendor dependent", "Rate limits"]
+        },
+        "agentic_framework": {
+          "choice": "LangChain",
+          "rationale": "Largest ecosystem, best docs, widest model support",
+          "cost_monthly": 0,
+          "effort_weeks": 2,
+          "pros": ["Large community", "Extensive integrations", "Good tooling"],
+          "cons": ["Opinionated", "Learning curve", "Performance overhead"]
+        },
+        "deployment": {
+          "choice": "Vercel (frontend) + Railway (backend)",
+          "rationale": "Easy, automatic deployments, great DX",
+          "cost_monthly": 2000,
+          "effort_weeks": 1,
+          "pros": ["Auto-deploy", "Simple setup", "Good free tiers", "Global CDN"],
+          "cons": ["Vendor lock-in", "Limited customization"]
+        }
+      },
+      "total_cost_monthly": 4550,
+      "total_effort_weeks": 12,
+      "team_size": 2,
+      "score": 8.5
+    },
+    {
+      "id": "enterprise_production",
+      "name": "Enterprise Production Stack",
+      "description": "Scalable, secure, production-grade infrastructure for large organizations",
+      "best_for": "Enterprise, compliance-heavy, high-scale requirements",
+      "budget_monthly": 50000,
+      "timeline_weeks": 16,
+      "components": {
+        "frontend": {
+          "choice": "Next.js 14 + TypeScript",
+          "rationale": "Enterprise-grade with strict type safety",
+          "cost_monthly": 500,
+          "effort_weeks": 4,
+          "pros": ["Type safety", "Great tooling", "Performance", "SEO-friendly"],
+          "cons": ["Setup complexity"]
+        },
+        "backend": {
+          "choice": "FastAPI + Kubernetes",
+          "rationale": "Highly available, auto-scaling, proven at scale",
+          "cost_monthly": 5000,
+          "effort_weeks": 4,
+          "pros": ["Auto-scaling", "High availability", "Multi-region ready", "CNCF standard"],
+          "cons": ["Operational complexity", "DevOps expertise needed"]
+        },
+        "database": {
+          "choice": "AWS RDS PostgreSQL (Multi-AZ)",
+          "rationale": "High availability, automated backups, enterprise support",
+          "cost_monthly": 3000,
+          "effort_weeks": 2,
+          "pros": ["HA setup", "Backups", "Monitoring", "AWS integration"],
+          "cons": ["More expensive", "Manual setup"]
+        },
+        "vector_db": {
+          "choice": "Weaviate (Self-hosted on K8s)",
+          "rationale": "Full control, on-prem option, enterprise features",
+          "cost_monthly": 3000,
+          "effort_weeks": 3,
+          "pros": ["Full control", "On-prem option", "Hybrid search", "Open source"],
+          "cons": ["Operational overhead", "Self-managed"]
+        },
+        "llm": {
+          "choice": "Azure OpenAI + Self-hosted Qwen3.5",
+          "rationale": "Compliance with Azure, backup with open-source",
+          "cost_monthly": 15000,
+          "effort_weeks": 3,
+          "pros": ["Compliance", "Redundancy", "Cost optimization", "Multi-model"],
+          "cons": ["Complexity", "Management overhead"]
+        },
+        "agentic_framework": {
+          "choice": "LangGraph + Custom Orchestration",
+          "rationale": "Better control, enterprise features, reliability",
+          "cost_monthly": 0,
+          "effort_weeks": 4,
+          "pros": ["Full control", "Type-safe", "Complex workflows", "Debugging"],
+          "cons": ["More code", "Steeper learning curve"]
+        },
+        "deployment": {
+          "choice": "AWS EKS + CloudFront",
+          "rationale": "Enterprise standard, global scale, compliance",
+          "cost_monthly": 15000,
+          "effort_weeks": 3,
+          "pros": ["Enterprise standard", "Global", "Compliant", "Monitored"],
+          "cons": ["Expensive", "Complex"]
+        }
+      },
+      "total_cost_monthly": 41500,
+      "total_effort_weeks": 23,
+      "team_size": 5,
+      "score": 9.0
+    },
+    {
+      "id": "cost_optimized",
+      "name": "Cost-Optimized Stack",
+      "description": "Maximum efficiency, minimum cost, open-source focused",
+      "best_for": "Budget-conscious, bootstrap startups, learning projects",
+      "budget_monthly": 500,
+      "timeline_weeks": 10,
+      "components": {
+        "frontend": {
+          "choice": "Svelte/SvelteKit",
+          "rationale": "Minimal bundle size, excellent performance",
+          "cost_monthly": 0,
+          "effort_weeks": 3,
+          "pros": ["Tiny bundles", "Great performance", "Reactive", "Fun to use"],
+          "cons": ["Smaller community", "Fewer libraries"]
+        },
+        "backend": {
+          "choice": "Python FastAPI + Fly.io",
+          "rationale": "Cheap deployment, global edge, simple scaling",
+          "cost_monthly": 100,
+          "effort_weeks": 2,
+          "pros": ["Cheap", "Global", "Simple", "Fast"],
+          "cons": ["Small VMs", "Limited resources"]
+        },
+        "database": {
+          "choice": "SQLite + Supabase Lite",
+          "rationale": "Zero cost for small scale",
+          "cost_monthly": 0,
+          "effort_weeks": 1,
+          "pros": ["Free", "Simple", "No setup", "Quick iteration"],
+          "cons": ["Limited scaling", "Not distributed"]
+        },
+        "vector_db": {
+          "choice": "Milvus (Self-hosted, lightweight)",
+          "rationale": "Open-source, low resource usage",
+          "cost_monthly": 0,
+          "effort_weeks": 2,
+          "pros": ["Free", "Open source", "Lightweight", "Full control"],
+          "cons": ["Self-managed", "Less polished"]
+        },
+        "llm": {
+          "choice": "Ollama (Local Qwen3-4B) + API fallback",
+          "rationale": "Local processing, low latency, zero inference cost",
+          "cost_monthly": 100,
+          "effort_weeks": 2,
+          "pros": ["No API costs", "Privacy", "Low latency", "Full control"],
+          "cons": ["Compute power needed", "Smaller models"]
+        },
+        "agentic_framework": {
+          "choice": "LlamaIndex + CrewAI (lightweight)",
+          "rationale": "Minimal dependencies, fast startup",
+          "cost_monthly": 0,
+          "effort_weeks": 2,
+          "pros": ["Lightweight", "Free", "Flexible", "Learning friendly"],
+          "cons": ["Fewer features", "Less mature"]
+        },
+        "deployment": {
+          "choice": "Fly.io + GitHub Pages",
+          "rationale": "Free/cheap, simple, fast enough",
+          "cost_monthly": 100,
+          "effort_weeks": 1,
+          "pros": ["Cheap", "Simple", "Global", "Easy"],
+          "cons": ["Limited scaling", "Smaller VMs"]
+        }
+      },
+      "total_cost_monthly": 300,
+      "total_effort_weeks": 13,
+      "team_size": 1,
+      "score": 7.0
+    }
+  ]
+}

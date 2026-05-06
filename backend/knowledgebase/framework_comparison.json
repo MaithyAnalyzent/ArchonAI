@@ -1,0 +1,467 @@
+{
+  "comparisons": [
+    {
+      "category": "Backend Framework",
+      "options": [
+        {
+          "name": "FastAPI",
+          "description": "Modern async Python web framework",
+          "pros": [
+            "Async-first architecture",
+            "Automatic API documentation",
+            "Type hints support",
+            "Excellent performance",
+            "Easy to learn",
+            "Growing ecosystem"
+          ],
+          "cons": [
+            "Python-only",
+            "Smaller ecosystem than Node.js",
+            "Less suitable for real-time features"
+          ],
+          "best_for": "AI backends, APIs, async workloads",
+          "score": 9.0,
+          "team_experience": ["python", "async"],
+          "maturity": "production-ready",
+          "examples": ["Modal", "Replicate", "Hugging Face"]
+        },
+        {
+          "name": "Node.js + Express",
+          "description": "JavaScript runtime with popular framework",
+          "pros": [
+            "Large ecosystem (npm)",
+            "Excellent for real-time",
+            "JavaScript everywhere",
+            "Good performance",
+            "Widely known"
+          ],
+          "cons": [
+            "Less suited for CPU-heavy tasks",
+            "Callback complexity (though async/await helps)",
+            "Not ideal for ML backends"
+          ],
+          "best_for": "Web APIs, real-time features, traditional web apps",
+          "score": 7.5,
+          "team_experience": ["javascript", "node"],
+          "maturity": "production-ready",
+          "examples": ["Stripe", "Netflix", "Uber"]
+        },
+        {
+          "name": "Django + DRF",
+          "description": "Full-featured Python web framework",
+          "pros": [
+            "Batteries-included",
+            "Great ORM",
+            "Admin interface",
+            "Excellent docs",
+            "Very mature"
+          ],
+          "cons": [
+            "Not async-first",
+            "Heavier than FastAPI",
+            "Slower development for simple APIs"
+          ],
+          "best_for": "Full-featured web apps, traditional MVCs",
+          "score": 7.0,
+          "team_experience": ["python", "django"],
+          "maturity": "production-ready",
+          "examples": ["Instagram", "Spotify", "Pinterest"]
+        },
+        {
+          "name": "Rust + Actix-web",
+          "description": "Systems language with high-performance web framework",
+          "pros": [
+            "Highest performance",
+            "Memory safety",
+            "Type system",
+            "No runtime overhead",
+            "Excellent for microservices"
+          ],
+          "cons": [
+            "Steep learning curve",
+            "Slower development",
+            "Smaller ecosystem",
+            "Hard to hire for"
+          ],
+          "best_for": "Performance-critical services, systems work",
+          "score": 8.5,
+          "team_experience": ["rust"],
+          "maturity": "production-ready",
+          "examples": ["Discord", "Cloudflare", "1Password"]
+        }
+      ]
+    },
+    {
+      "category": "Frontend Framework",
+      "options": [
+        {
+          "name": "Next.js",
+          "description": "React framework with server-side rendering",
+          "pros": [
+            "File-based routing",
+            "Server components",
+            "Built-in API routes",
+            "Great DX",
+            "Excellent for SEO",
+            "Easy deployment on Vercel"
+          ],
+          "cons": [
+            "React dependency",
+            "Can be over-engineered for simple apps",
+            "Vercel lock-in for best experience"
+          ],
+          "best_for": "SaaS platforms, content sites, full-stack apps",
+          "score": 9.5,
+          "team_experience": ["react", "typescript"],
+          "maturity": "production-ready",
+          "examples": ["TikTok", "Nike", "Hulu"]
+        },
+        {
+          "name": "Svelte/SvelteKit",
+          "description": "Compiler framework for efficient UI",
+          "pros": [
+            "Tiny bundle size",
+            "Excellent performance",
+            "Reactive by default",
+            "Fun to write",
+            "Compile-time optimization"
+          ],
+          "cons": [
+            "Smaller ecosystem",
+            "Fewer libraries",
+            "Less job market demand",
+            "Community still growing"
+          ],
+          "best_for": "Performance-critical apps, indie projects",
+          "score": 8.0,
+          "team_experience": ["javascript", "svelte"],
+          "maturity": "stable",
+          "examples": ["1Password", "Spotify", "NYTimes"]
+        },
+        {
+          "name": "React + Vite",
+          "description": "Facebook's library with modern bundler",
+          "pros": [
+            "Large ecosystem",
+            "Hot module reloading",
+            "Tiny config",
+            "Fast development",
+            "Flexible"
+          ],
+          "cons": [
+            "Needs server separately",
+            "More setup required",
+            "Not full-stack"
+          ],
+          "best_for": "SPAs, dashboards, custom backends",
+          "score": 8.5,
+          "team_experience": ["react", "javascript"],
+          "maturity": "production-ready",
+          "examples": ["Facebook", "Netflix (parts)"]
+        },
+        {
+          "name": "Vue 3",
+          "description": "Progressive JavaScript framework",
+          "pros": [
+            "Great documentation",
+            "Easy to learn",
+            "Good performance",
+            "Growing ecosystem",
+            "Progressive adoption"
+          ],
+          "cons": [
+            "Smaller than React community",
+            "Fewer job opportunities",
+            "Less enterprise adoption"
+          ],
+          "best_for": "Rapid development, indie products",
+          "score": 7.5,
+          "team_experience": ["vue"],
+          "maturity": "production-ready",
+          "examples": ["Alibaba", "Nintendo", "GitLab"]
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "options": [
+        {
+          "name": "PostgreSQL",
+          "description": "Advanced open-source relational database",
+          "pros": [
+            "ACID compliance",
+            "Excellent query planner",
+            "JSON support (JSONB)",
+            "Vector extensions",
+            "Full-text search",
+            "Mature and stable"
+          ],
+          "cons": [
+            "Complex for simple needs",
+            "Scaling requires more work",
+            "Operational overhead"
+          ],
+          "best_for": "Structured data, complex queries, RLS needs",
+          "score": 9.0,
+          "team_experience": ["sql", "postgresql"],
+          "maturity": "production-ready",
+          "examples": ["Spotify", "Slack", "Uber"]
+        },
+        {
+          "name": "MongoDB",
+          "description": "Document-oriented NoSQL database",
+          "pros": [
+            "Flexible schema",
+            "Great for rapid iteration",
+            "Horizontal scaling",
+            "JSON-native",
+            "Atlas hosting simple"
+          ],
+          "cons": [
+            "Not ACID (has transactions but limited)",
+            "Can lead to messy data",
+            "Larger documents",
+            "Joins are awkward"
+          ],
+          "best_for": "Variable schema, rapid prototyping",
+          "score": 7.0,
+          "team_experience": ["mongodb", "nosql"],
+          "maturity": "production-ready",
+          "examples": ["Uber", "Cisco", "Lyft"]
+        },
+        {
+          "name": "Supabase (PostgreSQL)",
+          "description": "Managed PostgreSQL with auth and realtime",
+          "pros": [
+            "Fully managed",
+            "Auth included",
+            "Realtime subscriptions",
+            "Vector support",
+            "Row-level security",
+            "Easy to start"
+          ],
+          "cons": [
+            "Vendor lock-in",
+            "Limited customization",
+            "Costs scale quickly",
+            "Proprietary features"
+          ],
+          "best_for": "SaaS MVPs, multi-tenant apps",
+          "score": 8.5,
+          "team_experience": ["sql"],
+          "maturity": "production-ready",
+          "examples": ["Y Combinator startups"]
+        },
+        {
+          "name": "DynamoDB",
+          "description": "AWS managed NoSQL database",
+          "pros": [
+            "Serverless (auto-scaling)",
+            "Fast response times",
+            "Global tables",
+            "Pay-per-request option",
+            "AWS integration"
+          ],
+          "cons": [
+            "Query capabilities limited",
+            "Complex pricing",
+            "Vendor lock-in (AWS)",
+            "Not suitable for complex queries"
+          ],
+          "best_for": "High-scale NoSQL, real-time apps",
+          "score": 7.5,
+          "team_experience": ["aws", "dynamodb"],
+          "maturity": "production-ready",
+          "examples": ["Amazon (internally)"]
+        }
+      ]
+    },
+    {
+      "category": "Vector Database",
+      "options": [
+        {
+          "name": "Pinecone",
+          "description": "Managed vector database service",
+          "pros": [
+            "Fully managed (no ops)",
+            "Auto-scaling",
+            "Good free tier",
+            "Fast retrieval",
+            "Simple API"
+          ],
+          "cons": [
+            "Vendor lock-in",
+            "Cost scales with usage",
+            "Less control",
+            "Proprietary"
+          ],
+          "best_for": "SaaS products, rapid prototyping",
+          "score": 8.5,
+          "team_experience": ["api"],
+          "maturity": "production-ready",
+          "examples": ["Vercel", "Midjourney"]
+        },
+        {
+          "name": "Weaviate",
+          "description": "Open-source vector database",
+          "pros": [
+            "Open source",
+            "Hybrid search (vector + keyword)",
+            "Self-hosted option",
+            "On-prem compliance",
+            "Full control"
+          ],
+          "cons": [
+            "Operational overhead",
+            "Self-managed infrastructure",
+            "Learning curve",
+            "Smaller community than Pinecone"
+          ],
+          "best_for": "Enterprise, compliance-heavy, self-hosted",
+          "score": 8.0,
+          "team_experience": ["devops"],
+          "maturity": "production-ready",
+          "examples": ["NLP Cloud"]
+        },
+        {
+          "name": "Milvus",
+          "description": "Open-source vector database for scalability",
+          "pros": [
+            "Open source",
+            "Horizontally scalable",
+            "High performance",
+            "CNCF project",
+            "Low resource usage"
+          ],
+          "cons": [
+            "Self-managed",
+            "Operational complexity",
+            "Smaller community",
+            "Learning curve"
+          ],
+          "best_for": "High-scale search, research",
+          "score": 7.5,
+          "team_experience": ["kubernetes", "devops"],
+          "maturity": "production-ready",
+          "examples": ["Microsoft", "Alibaba"]
+        },
+        {
+          "name": "Supabase Vector (pgvector)",
+          "description": "PostgreSQL vector extension",
+          "pros": [
+            "Native PostgreSQL",
+            "Simple (just SQL)",
+            "No additional service",
+            "RLS support",
+            "Cost-effective"
+          ],
+          "cons": [
+            "Performance limited vs specialized DBs",
+            "Scaling requires PostgreSQL optimization",
+            "Not as feature-rich",
+            "Smaller ecosystem"
+          ],
+          "best_for": "Simple use cases, integrated needs",
+          "score": 7.0,
+          "team_experience": ["sql"],
+          "maturity": "production-ready",
+          "examples": ["Various Supabase projects"]
+        }
+      ]
+    },
+    {
+      "category": "Agentic Framework",
+      "options": [
+        {
+          "name": "LangChain",
+          "description": "Popular framework for LLM applications",
+          "pros": [
+            "Largest community",
+            "Most integrations",
+            "Great documentation",
+            "Model-agnostic",
+            "Mature ecosystem",
+            "LangSmith monitoring"
+          ],
+          "cons": [
+            "Opinionated design",
+            "Performance overhead",
+            "Steep learning curve",
+            "Can be over-engineered"
+          ],
+          "best_for": "Complex agents, integrations, production",
+          "score": 8.5,
+          "team_experience": ["python", "llm"],
+          "maturity": "production-ready",
+          "examples": ["OpenAI, Anthropic partnerships"]
+        },
+        {
+          "name": "LangGraph",
+          "description": "LangChain's framework for stateful agents",
+          "pros": [
+            "Better control over flow",
+            "Explicit state management",
+            "Type-safe",
+            "Debugging tools",
+            "Complex workflows"
+          ],
+          "cons": [
+            "Newer (less mature)",
+            "Learning curve",
+            "Smaller community",
+            "Requires LangChain knowledge"
+          ],
+          "best_for": "Complex multi-step workflows",
+          "score": 8.0,
+          "team_experience": ["python"],
+          "maturity": "stable-beta",
+          "examples": ["Anthropic, LangChain team"]
+        },
+        {
+          "name": "CrewAI",
+          "description": "Framework for orchestrating AI agents",
+          "pros": [
+            "Agent-focused design",
+            "Easy multi-agent setup",
+            "Good documentation",
+            "Growing ecosystem",
+            "Role-based agents"
+          ],
+          "cons": [
+            "Newer framework",
+            "Smaller community",
+            "Less battle-tested",
+            "Fewer integrations"
+          ],
+          "best_for": "Multi-agent systems, role-based tasks",
+          "score": 7.5,
+          "team_experience": ["python"],
+          "maturity": "production-ready",
+          "examples": ["Various startups"]
+        },
+        {
+          "name": "Custom Orchestration",
+          "description": "Build your own agent system",
+          "pros": [
+            "Full control",
+            "Optimal for your use case",
+            "No external dependencies",
+            "Lightweight",
+            "Easier debugging"
+          ],
+          "cons": [
+            "More development effort",
+            "Need to build utilities",
+            "Harder to scale",
+            "More bugs possible"
+          ],
+          "best_for": "Simple systems, full control needed",
+          "score": 6.0,
+          "team_experience": ["python"],
+          "maturity": "depends-on-implementation",
+          "examples": ["Internal tools, startups"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "rag_arch_README_md_0",
+    "content": "# Types of RAG Architectures\n\nThis README summarizes several common Retrieval-Augmented Generation (RAG) architecture patterns, starting from the basic setup and moving toward more advanced variants.\n\n## Table of contents\n- [Basic RAG Architecture](#basic-rag-architecture)\n- [Types of RAG Architectures](#types-of-rag-architectures)\n  - [1. Simple/Basic RAG](#1-simplebasic-rag)\n  - [2. Simple RAG with Memory](#2-simple-rag-with-memory)\n  - [3. HyDe (Hypothetical Document Embedding)](#3-hyde-hypothetical-document-embedding)\n  - [4. Speculative RAG](#4-speculative-rag)\n  - [5. Agentic RAG](#5-agentic-rag)\n  - [6. Graph RAG](#6-graph-rag)\n- [References](#references)\n\n---\n\n## Basic RAG Architecture\n\nBefore moving to complex variants, it helps to understand the basic RAG pattern.",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 0,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_1",
+    "content": "Basic RAG uses a **dual-component (Retriever + Generator)** strategy to improve text generation by grounding responses in retrieved, external data. The retriever pulls relevant documents, and the generator uses those documents as context to produce answers that are more accurate and contextually relevant.\n\n### Diagram (placeholder)\n![rag](https://github.com/user-attachments/assets/9c3e2838-228f-43d2-8db8-53a378e721e9)\n\n> In the referenced GIF, parts **1–5** correspond to retrieval, and parts **6–7** correspond to generation.\n\n---\n\n## Types of RAG Architectures\n\nThere are many ways to modify RAG. Below are several widely used variants.\n\n### 1. Simple/Basic RAG\n\nThis is the baseline RAG pattern described above: retrieve relevant documents, then generate an answer using that retrieved context.\n\n---\n\n### 2. Simple RAG with Memory",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 1,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_2",
+    "content": "Simple RAG can be improved by adding a **memory (storage) component** so the system can retain information from previous interactions. This helps with multi-turn conversations and tasks that require context continuity across multiple queries.\n\n#### Workflow\n- **Query Input:** The user submits a query or prompt.\n- **Memory Access:** The model retrieves past interactions or data stored in its memory.\n- **Document Retrieval:** It searches the external database for new relevant information.\n- **Generation:** The model generates a response by combining retrieved documents with the stored memory.\n\n<img width=\"959\" height=\"339\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4b79e372-84dd-423e-b2d0-57f94dd89694\" />\n\n---\n\n### 3. HyDe (Hypothetical Document Embedding)",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 2,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_3",
+    "content": "**HyDe** generates a *hypothetical document* based on the query first. Instead of directly retrieving from the database, it embeds what an “ideal” document might look like for the query, then uses that representation to guide retrieval—often improving relevance and result quality.\n\n#### Workflow\n- **Query Input:** The user provides a prompt or question.\n- **Hypothetical Document Creation:** The model generates an embedded representation of an ideal response.\n- **Document Retrieval:** Using the hypothetical document, the model retrieves actual documents from a knowledge base.\n- **Generation:** The model generates an output based on the retrieved documents, influenced by the hypothetical document.\n\n<img width=\"963\" height=\"356\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9438fb36-8e02-4e03-bb80-9b8bca689298\" />\n\n---\n\n### 4. Speculative RAG",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 3,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_4",
+    "content": "**Speculative RAG** encourages the model to make educated guesses when retrieved data is insufficient or ambiguous. It is designed for situations where complete information may not be available, but the system still needs to provide a useful response. The model generates plausible conclusions using both retrieved patterns and the language model’s broader knowledge.",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 4,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_5",
+    "content": "#### Workflow\n1. **User Query:** The user begins entering a query.\n2. **Contextual Analysis:** The system analyzes the user’s behavior and context.\n3. **Predictive Data Retrieval:** Relevant data is pre-retrieved based on predicted needs.\n4. **Speculative Response Generation:** Generates a tentative response.\n5. **User Feedback Collection:** User interacts with the generated response.\n6. **Refined Response Generation:** Response is updated based on feedback.\n7. **Final Output to User:** The user receives a quick, relevant answer.\n<img width=\"885\" height=\"267\" alt=\"image\" src=\"https://github.com/user-attachments/assets/012041dc-1b9c-4a0f-8f9f-14d49c6abe76\" />\n---\n\n### 5. Agentic RAG",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 5,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_6",
+    "content": "**Agentic RAG** makes retrieval + generation more autonomous by introducing agent-like behavior. The system can perform multi-step tasks, proactively interacting with multiple data sources or APIs. A key idea here is using **Document Agents** (one per document) orchestrated by a **Meta-Agent** that chooses strategies and coordinates retrieval based on query complexity.\n\n#### Workflow\n- **Query Input:** The user submits a complex query or task.\n- **Agent Activation:** Multiple agents are activated. Each **Document Agent** is responsible for a specific document and can answer questions or summarize it.\n- **Multi-step Retrieval:** The **Meta-Agent** coordinates Document Agents and ensures the most relevant information is retrieved.\n- **Synthesis and Generation:** The Meta-Agent integrates agent outputs into a comprehensive, coherent response.\n<img width=\"980\" height=\"314\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1bb760a-9354-4e25-bf55-1a49696d3224\" />\n\n---",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 6,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_7",
+    "content": "### 6. Graph RAG\n\n**Graph RAG** uses graph-based structures (e.g., knowledge graphs) to retrieve and organize information based on **entity relationships**. This is especially useful when understanding the connections between concepts matters (legal precedent networks, semantic web, social networks, etc.). It retrieves both facts *and* the connections among them.",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 7,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_8",
+    "content": "#### Workflow\n- **Query Input:** The user submits a complex query requiring understanding of relationships and contextual connections.\n- **Agent Activation:** A **Graph Agent** maps and traverses the graph structure to identify key entities and relationships.\n- **Multi-step Retrieval:** The Graph Agent traverses direct and indirect connections to retrieve contextually rich information.\n- **Synthesis and Generation:** The Graph Agent integrates information from multiple graph segments while preserving semantic relationships.\n<img width=\"991\" height=\"479\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2e9a2268-0112-4cda-a04b-4420d6bbabc9\" />\n\n## References",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 8,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_README_md_9",
+    "content": "- https://mlubbad.medium.com/top-6-different-rag-architectures-2efed3f8a868\n- https://www.bluetickconsultants.com/blogs/from-rag-to-graphrag-transforming-information-retrieval-with-knowledge-graphs.html\n- https://medium.com/@zbabar/design-variations-of-the-rag-architecture-9ff5d1d5b4de\n- https://medium.com/@rupeshit/mastering-the-25-types-of-rag-architectures-when-and-how-to-use-each-one-2ca0e4b944d7",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "README.md",
+      "chunk_index": 9,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  },
+  {
+    "id": "rag_arch_requirements_txt_0",
+    "content": "faiss-cpu\r\ngroq\r\nlangchain-groq\r\nPyPDF2\r\nlangchain_google_genai\r\nlangchain\r\nstreamlit\r\nlangchain_community\r\npython-dotenv\r\npypdf\r\ngoogle-cloud-aiplatform>=1.38",
+    "metadata": {
+      "source": "github_rag_repo",
+      "category": "rag_architecture",
+      "filename": "requirements.txt",
+      "chunk_index": 0,
+      "repo": "zaid-24/Types-of-RAG-Architecture"
+    }
+  }
+]
